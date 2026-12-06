@@ -25,7 +25,6 @@ ENV PATH=/home/user/.local/bin:$PATH
 USER user
 
 # Hugging Face default application port
-EXPOSE 7860
+EXPOSE 10000
 
-# Start FastAPI
-CMD ["uvicorn", "api.app:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn api.app:app --host 0.0.0.0 --port ${PORT:-10000}"]
