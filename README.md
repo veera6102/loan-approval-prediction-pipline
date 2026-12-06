@@ -1,21 +1,23 @@
----
-title: Loan Approval Prediction API
-emoji: 🏦
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 7860
----
-
 # Loan Approval Prediction Using Machine Learning
+
+An end-to-end Machine Learning project that predicts whether a loan application is **Approved** or **Rejected** using applicant financial and demographic information. The trained model is deployed as a REST API using **FastAPI, Docker, and Render**.
+
+## Project Links
+
+| Resource | Link |
+|---|---|
+| GitHub Repository | [View Source Code](https://github.com/veera6102/loan-approval-prediction-pipline) |
+| Live API | [Open API](https://loan-approval-prediction-pipline.onrender.com/) |
+| API Health Check | [Check Health](https://loan-approval-prediction-pipline.onrender.com/health) |
+| Swagger API Documentation | [Open API Docs](https://loan-approval-prediction-pipline.onrender.com/docs) |
 
 ## 1. Project Overview
 
-The Loan Approval Prediction project is an end-to-end machine learning application that predicts whether a loan application will be **Approved (1)** or **Rejected (0)** based on applicant financial and demographic information.
+The Loan Approval Prediction project is an end-to-end machine learning application developed to predict loan approval status based on applicant details.
 
-The project uses multiple machine learning classification algorithms to identify the best-performing model. The selected Gradient Boosting model is integrated with a FastAPI application to provide predictions through a REST API.
+Multiple machine learning classification algorithms are trained and evaluated. The Gradient Boosting Classifier is selected as the best-performing model and integrated with FastAPI to provide predictions through a REST API.
 
-The application is containerized using Docker and configured for deployment on Hugging Face Spaces.
+The application is containerized using Docker and deployed on Render.
 
 ## 2. Project Objectives
 
@@ -25,35 +27,33 @@ The application is containerized using Docker and configured for deployment on H
 - Train multiple machine learning classification algorithms.
 - Evaluate and compare model performance.
 - Select and validate the best-performing model.
-- Develop a prediction system using the trained model.
+- Develop a loan prediction system.
 - Build a REST API using FastAPI.
-- Deploy the application using Docker and Hugging Face Spaces.
+- Deploy the API using Docker and Render.
 
-## 3. Technologies and Tools Used
+## 3. Technologies and Tools
 
 | Technology | Purpose |
 |---|---|
 | Python | Programming language |
-| Pandas | Data manipulation and analysis |
+| Pandas | Data manipulation |
 | NumPy | Numerical operations |
-| Scikit-learn | Machine learning algorithms |
+| Scikit-learn | Machine learning |
 | SciPy | Scientific computing |
-| Joblib | Model saving and loading |
+| Joblib | Model serialization |
 | Matplotlib | Data visualization |
 | Seaborn | Statistical visualization |
 | FastAPI | REST API development |
-| Uvicorn | ASGI server |
-| Pydantic | API input validation |
+| Uvicorn | API server |
+| Pydantic | Input validation |
 | Docker | Application containerization |
-| Hugging Face Spaces | Cloud deployment |
-| Jupyter Notebook | Dataset understanding and EDA |
+| Render | Cloud deployment |
+| Jupyter Notebook | Data understanding and EDA |
 | VS Code | Development environment |
 
 ## 4. Dataset Information
 
-The project uses a loan approval dataset containing 4,269 records and 13 columns.
-
-**Dataset details:**
+The project uses a loan approval dataset containing:
 
 - Total records: 4,269
 - Total columns: 13
@@ -61,7 +61,7 @@ The project uses a loan approval dataset containing 4,269 records and 13 columns
 - Input features: 11
 - Target column: `loan_status`
 
-### 4.1 Numerical Features
+### Numerical Features
 
 1. `no_of_dependents`
 2. `income_annum`
@@ -73,23 +73,21 @@ The project uses a loan approval dataset containing 4,269 records and 13 columns
 8. `luxury_assets_value`
 9. `bank_asset_value`
 
-### 4.2 Categorical Features
+### Categorical Features
 
 1. `education`
 2. `self_employed`
 
-### 4.3 Target Variable
-
-The target variable is `loan_status`.
+### Target Variable
 
 | Loan Status | Encoded Value |
 |---|---:|
 | Approved | 1 |
 | Rejected | 0 |
 
-## 5. Project Workflow
+The dataset is not included in the Docker deployment or Git repository. Provide the dataset locally when running the complete training pipeline.
 
-The project follows these development phases:
+## 5. Project Workflow
 
 1. Dataset Understanding
 2. Exploratory Data Analysis (EDA)
@@ -102,20 +100,20 @@ The project follows these development phases:
 9. Prediction System Development
 10. FastAPI Development
 11. Docker Configuration
-12. Cloud Deployment
+12. Render Deployment
 
 ## 6. Data Preprocessing
 
 The following preprocessing operations are performed:
 
-- Removed the unnecessary `loan_id` identifier column.
-- Removed leading and trailing whitespace from categorical and target values.
+- Removed the unnecessary `loan_id` column.
+- Cleaned categorical and target values.
 - Converted target labels into numerical values.
 - Separated input features and target variable.
 - Split the dataset into training and testing sets.
-- Applied stratified sampling to maintain target class proportions.
+- Used stratified sampling to maintain class proportions.
 
-**Dataset splitting:**
+### Dataset Splitting
 
 | Dataset | Percentage | Records |
 |---|---:|---:|
@@ -125,26 +123,22 @@ The following preprocessing operations are performed:
 
 ## 7. Feature Engineering
 
-Feature engineering is performed using Scikit-learn's `ColumnTransformer`.
+Scikit-learn's `ColumnTransformer` is used for feature transformation.
 
-### Numerical Transformation
-
+**Numerical Transformation**
 - StandardScaler is used to standardize numerical features.
 
-### Categorical Transformation
-
-- OneHotEncoder is used to convert categorical features into numerical representations.
-- `handle_unknown="ignore"` is used to handle previously unseen categories.
+**Categorical Transformation**
+- OneHotEncoder converts categorical values into numerical representations.
+- `handle_unknown="ignore"` handles previously unseen categories.
 
 The fitted preprocessing object is saved as:
 
 `saved_models/preprocessor.pkl`
 
-The transformed dataset contains 13 features.
-
 ## 8. Machine Learning Algorithms
 
-Six classification algorithms were trained and evaluated.
+Six classification algorithms were trained and evaluated:
 
 1. Logistic Regression
 2. Decision Tree Classifier
@@ -155,16 +149,16 @@ Six classification algorithms were trained and evaluated.
 
 ## 9. Model Evaluation
 
-The trained models were evaluated using the following metrics:
+The models were evaluated using:
 
 - Accuracy
 - Precision
 - Recall
 - F1-score
 
-### 9.1 Model Comparison Results
+### Model Comparison
 
-| Model | Accuracy |
+| Model | Test Accuracy |
 |---|---:|
 | Gradient Boosting | 98.24% |
 | Random Forest | 98.13% |
@@ -173,98 +167,54 @@ The trained models were evaluated using the following metrics:
 | Logistic Regression | 91.45% |
 | KNN | 89.58% |
 
-### 9.2 Best Model Selection
+### Selected Model
 
-The Gradient Boosting Classifier was selected as the best-performing model based on its evaluation results.
+**Gradient Boosting Classifier**
 
-**Model performance:**
-
-- Model: Gradient Boosting Classifier
 - Test Accuracy: 98.24%
 - Test F1-score: 0.9859
-- 5-Fold Cross-Validation F1-score: 0.9819
+- 5-Fold Cross-Validation Mean F1-score: 0.9819
 
-The cross-validation score represents the average F1-score across five folds on the training data.
-
-The trained model is saved as:
+The selected model is saved as:
 
 `saved_models/best_model.pkl`
 
-*Note: These are experimental dataset results and do not guarantee real-world loan approval accuracy.*
+*Note: These results are based on the available dataset and do not guarantee real-world loan approval accuracy.*
 
-## 10. Model Validation
-
-Model validation is performed to evaluate the selected model's performance.
-
-The validation process includes:
-
-- 5-Fold Cross-Validation
-- Confusion Matrix
-- Classification Report
-- Precision
-- Recall
-- F1-score
-
-The average cross-validation F1-score obtained was approximately 0.9819.
-
-Validation results are stored in:
-
-`reports/model_results/`
-
-## 11. Prediction System
-
-A prediction module is developed to accept new loan application information and generate a prediction.
-
-The prediction system uses:
-
-- Saved Gradient Boosting model
-- Saved preprocessing object
-- Applicant input features
-
-The prediction module is available at:
-
-`src/models/predict.py`
-
-The prediction output is:
-
-- Approved
-- Rejected
-
-## 12. FastAPI Development
+## 10. FastAPI Development
 
 FastAPI is used to expose the trained machine learning model through REST API endpoints.
 
-The API application is available at:
+The API loads the saved model and preprocessing object to generate predictions for new loan applications.
 
-`api/app.py`
+### API Endpoints
 
-### 12.1 API Endpoints
-
-| HTTP Method | Endpoint | Description |
+| Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | API home and status |
-| GET | `/health` | Check API health |
+| GET | `/health` | API health check |
 | POST | `/predict` | Predict loan approval status |
+| GET | `/docs` | Interactive Swagger documentation |
 
-### 12.2 Prediction Input
+### Prediction Input Features
 
-The prediction endpoint accepts 11 input features:
+The `/predict` endpoint accepts 11 input features:
 
-- no_of_dependents
-- education
-- self_employed
-- income_annum
-- loan_amount
-- loan_term
-- cibil_score
-- residential_assets_value
-- commercial_assets_value
-- luxury_assets_value
-- bank_asset_value
+- `no_of_dependents`
+- `education`
+- `self_employed`
+- `income_annum`
+- `loan_amount`
+- `loan_term`
+- `cibil_score`
+- `residential_assets_value`
+- `commercial_assets_value`
+- `luxury_assets_value`
+- `bank_asset_value`
 
-Pydantic is used to validate incoming application data.
+Pydantic validates the incoming application data.
 
-### 12.3 Example JSON Request
+### Example JSON Request
 
 ```json
 {
@@ -282,7 +232,7 @@ Pydantic is used to validate incoming application data.
 }
 ```
 
-### 12.4 Example JSON Response
+### Example JSON Response
 
 ```json
 {
@@ -292,123 +242,109 @@ Pydantic is used to validate incoming application data.
 }
 ```
 
-The actual prediction depends on the input features and trained model.
+The actual prediction depends on the submitted input values.
 
-## 13. Docker Configuration
+## 11. Docker Configuration
 
-Docker is used to package the FastAPI application and its dependencies into a container.
+Docker is used to package the API application and its dependencies into a container.
 
-The Dockerfile defines:
+The Dockerfile configures:
 
-- Python base image.
-- Working directory.
-- Dependency installation.
-- Project file copying.
-- Application startup command.
+- Python base image
+- Working directory
+- Dependency installation
+- Project file copying
+- Application startup command
+- Render-compatible port configuration
 
-The application runs on port `7860` for Hugging Face Spaces.
+The API listens on the port provided by the Render `PORT` environment variable.
 
-Docker configuration is available in the root directory:
+## 12. Render Deployment
 
-`Dockerfile`
+The FastAPI application is deployed on **Render** using Docker.
 
-## 14. Hugging Face Deployment
+### Deployment Details
 
-The application is configured for deployment using Hugging Face Docker Spaces.
+| Item | Configuration |
+|---|---|
+| Platform | Render |
+| Service Type | Web Service |
+| Runtime | Docker |
+| Framework | FastAPI |
+| ASGI Server | Uvicorn |
+| Containerization | Docker |
+| Public URL | https://loan-approval-prediction-pipline.onrender.com |
 
-The Space configuration is included in the YAML metadata at the beginning of this README.
+### Live Application
 
-**Deployment technology:**
+- [Open Live API](https://loan-approval-prediction-pipline.onrender.com/)
+- [API Health Check](https://loan-approval-prediction-pipline.onrender.com/health)
+- [Swagger Documentation](https://loan-approval-prediction-pipline.onrender.com/docs)
 
-- Platform: Hugging Face Spaces
-- SDK: Docker
-- Application framework: FastAPI
-- ASGI server: Uvicorn
-- Application port: 7860
+The application provides prediction functionality through API endpoints without requiring a separate frontend.
 
-The deployed application exposes the REST API without requiring a separate frontend.
-
-After deployment, the API documentation can be accessed through:
-
-`https://YOUR-SPACE-SUBDOMAIN.hf.space/docs`
-
-Replace the example domain with your actual Space URL.
-
-## 15. Project Directory Structure
+## 13. Project Directory Structure
 
 ```text
-Loan_Approval_Prediction/
+LOAN_APPROVAL_PRDICTION/
 │
 ├── api/
 │   ├── __init__.py
 │   └── app.py
 │
-├── dataset/
-│   ├── loan_approval_dataset.csv
-│   └── processed/
-│       ├── train.csv
-│       └── test.csv
+├── app/
+│   ├── __init__.py
+│   └── app.py
 │
 ├── notebooks/
-│   ├── 01_dataset_understanding.ipynb
-│   ├── 02_exploratory_data_analysis.ipynb
-│   └── 03_model_experiments.ipynb
+│
+├── saved_models/
+│   ├── best_model.pkl
+│   ├── preprocessor.pkl
+│   └── .gitkeep
 │
 ├── src/
 │   ├── data/
-│   │   ├── __init__.py
 │   │   └── data_loader.py
-│   │
 │   ├── preprocessing/
-│   │   ├── __init__.py
 │   │   └── preprocess.py
-│   │
 │   ├── features/
-│   │   ├── __init__.py
 │   │   └── feature_engineering.py
-│   │
 │   ├── models/
-│   │   ├── __init__.py
 │   │   ├── train.py
 │   │   ├── select_best_model.py
 │   │   └── predict.py
-│   │
 │   └── evaluation/
-│       ├── __init__.py
 │       ├── evaluate.py
 │       └── validation.py
-│
-├── saved_models/
-│   ├── preprocessor.pkl
-│   ├── trained_models.pkl
-│   └── best_model.pkl
-│
-├── reports/
-│   ├── figures/
-│   └── model_results/
 │
 ├── config.py
 ├── main.py
 ├── test_prediction.py
 ├── requirements.txt
 ├── Dockerfile
-├── README.md
-└── .gitignore
+├── .dockerignore
+├── .gitignore
+└── README.md
 ```
 
-## 16. Installation and Setup
+The dataset and generated reports are excluded from the repository and Docker build context.
+
+## 14. Installation and Setup
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/veera6102/loan-approval-prediction-pipline.git
 ```
 
-### Step 2: Navigate to the Project Directory
+### Step 2: Navigate to the Project
 
 ```bash
-cd Loan_Approval_Prediction
+cd LOAN_APPROVAL_PRDICTION
 ```
+
+Use the actual directory name created by Git when cloning.
 
 ### Step 3: Create a Virtual Environment
 
@@ -421,7 +357,7 @@ python -m venv venv
 Windows PowerShell:
 
 ```powershell
-venv\Scripts\activate
+.\venv\Scripts\Activate.ps1
 ```
 
 ### Step 5: Install Dependencies
@@ -430,85 +366,76 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## 17. Running the Project Locally
+### Step 6: Run the Machine Learning Pipeline
 
-### 17.1 Run the Machine Learning Pipeline
+After placing the dataset at the path configured in `config.py`, run:
 
 ```bash
 python main.py
 ```
 
-This executes dataset loading, preprocessing, feature engineering, model training, evaluation, best model selection, and validation.
-
-### 17.2 Test the Prediction Module
-
-```bash
-python test_prediction.py
-```
-
-### 17.3 Start the FastAPI Server
+### Step 7: Start the FastAPI Server
 
 ```bash
 python -m uvicorn api.app:app --reload
 ```
 
-The local API address is:
+### Step 8: Open Local API Documentation
 
-`http://127.0.0.1:8000`
+```text
+http://127.0.0.1:8000/docs
+```
 
-### 17.4 Access API Documentation
+Use Swagger UI to test the prediction endpoint.
 
-Open the following URL:
+## 15. Testing
 
-`http://127.0.0.1:8000/docs`
+The project includes testing and validation of:
 
-Swagger UI allows users to test the prediction endpoint by submitting loan application details.
+- Model prediction
+- API startup
+- API health check
+- Swagger documentation
+- Valid prediction requests
+- Invalid input validation
 
-## 18. Testing and Verification
+## 16. Limitations
 
-The application has been tested for:
-
-- Successful dependency installation.
-- Standalone model prediction.
-- FastAPI server startup.
-- API health check.
-- Swagger documentation access.
-- Successful loan prediction requests.
-- Invalid education input validation.
-- Invalid CIBIL score validation.
-- Direct API testing through PowerShell.
-
-## 19. Limitations
-
-- The model is trained using a limited dataset of 4,269 records.
+- The model is trained using a dataset of 4,269 records.
 - Model performance may vary on different datasets.
-- The predictions depend on the quality and distribution of input data.
-- The application is developed for educational and demonstration purposes.
-- Predictions should not be considered actual financial approval decisions.
+- Predictions depend on the quality of the input data.
+- The application is intended for educational and demonstration purposes.
+- Predictions should not be treated as actual financial approval decisions.
 
-## 20. Future Enhancements
+## 17. Future Enhancements
 
 - Experiment with additional machine learning algorithms.
 - Perform hyperparameter optimization.
 - Improve model interpretability.
-- Add more comprehensive API monitoring.
+- Add API monitoring.
 - Implement automated model retraining.
 - Explore additional real-world loan datasets.
 
-## 21. Conclusion
+## 18. Conclusion
 
 The Loan Approval Prediction project demonstrates an end-to-end machine learning workflow, from dataset understanding and preprocessing to model training, evaluation, validation, and deployment.
 
-The Gradient Boosting Classifier achieved the best performance among the evaluated algorithms. FastAPI provides a REST API for accessing the trained model, while Docker and Hugging Face Spaces provide the deployment environment.
+The Gradient Boosting Classifier achieved the best performance among the evaluated models. FastAPI provides REST API access to the trained model, while Docker and Render provide the deployment environment.
 
-The project demonstrates the practical integration of machine learning, Python development, API engineering, and cloud deployment.
+This project demonstrates the practical integration of machine learning, Python development, API engineering, and cloud deployment.
 
-## 22. Author
+## 19. Author
 
-**Project:** Loan Approval Prediction Using Machine Learning
+**Project:** Loan Approval Prediction Using Machine Learning  
+**Domain:** Machine Learning / Data Science  
+**Programming Language:** Python  
+**Framework:** FastAPI  
+**Deployment:** Docker + Render
 
-**Domain:** Machine Learning / Data Science
+### Project Repository
 
-**Programming Language:** Python
+[GitHub Repository](https://github.com/veera6102/loan-approval-prediction-pipline)
 
-**Deployment:** FastAPI + Docker + Hugging Face Spaces
+### Live Deployment
+
+[Loan Approval Prediction API](https://loan-approval-prediction-pipline.onrender.com/)
